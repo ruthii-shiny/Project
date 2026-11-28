@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Plan - My Task Planner</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- LOGIN PAGE -->
+<div id="loginPage" class="login-page">
+    <form id="loginForm" class="login-box">
+        <h1>My Plan</h1>
+        <h2>My Task Planner</h2>
+        <p>Organize your studies and daily activities</p>
+
+        <label>Username</label>
+        <input type="text" id="username"
+               placeholder="Enter your name" required>
+
+        <label>Password</label>
+        <input type="password" id="password"
+               placeholder="Enter your password" required>
+
+        <button type="submit">Login</button>
+    </form>
+</div>
+
+<!-- DASHBOARD -->
+<div id="dashboard" class="hidden">
+
+    <aside class="sidebar">
+        <h2>My Plan</h2>
+
+        <button onclick="showPage('overview')">My Overview</button>
+        <button onclick="showPage('tasks')">My Tasks</button>
+        <button onclick="showPage('schedule')">Daily Schedule</button>
+        <button onclick="showPage('learning')">Learning Hub</button>
+        <button onclick="logout()">Logout</button>
+    </aside>
+
+    <main class="main-content">
+
+        <header>
+            <div>
+                <h1 id="pageTitle">My Overview</h1>
+                <p>Welcome, <span id="studentName"></span></p>
+            </div>
+        </header>
+
+        <!-- OVERVIEW -->
+        <section id="overview" class="page">
+
+            <div class="welcome">
+                <h2>Welcome To My Task Planner</h2>
+                <p>Plan your day and track your productivity.</p>
+            </div>
+
+            <h2>My Overview</h2>
+
+            <div class="stats">
+
+                <div class="card">
+                    <h3>Total Tasks</h3>
+                    <h1 id="total">0</h1>
+                </div>
+
+                <div class="card">
+                    <h3>Urgent Tasks</h3>
+                    <h1 id="urgent">0</h1>
+                </div>
+
+                <div class="card">
+                    <h3>Project Study</h3>
+                    <h1 id="project">0</h1>
+                </div>
+
+                <div class="card">
+                    <h3>Personal</h3>
+                    <h1 id="personal">0</h1>
+                </div>
+
+                <div class="card">
+                    <h3>College Work</h3>
+                    <h1 id="college">0</h1>
+                </div>
+
+            </div>
+
+            <div class="progress-section">
+
+                <div class="card">
+                    <h2>Today's Task Progress</h2>
+
+                    <div class="circle" id="todayCircle">
+                        <span id="todayPercent">0%</span>
+                    </div>
+
+                    <h3 id="todayCount">0 out of 0</h3>
+                    <p>Tasks Completed Today</p>
+                </div>
+
+                <div class="card">
+                    <h2>Weekly Productivity</h2>
+
+                    <h1 id="weeklyPercent">0%</h1>
+
+                    <div class="progress-bar">
+                        <div id="weeklyBar"></div>
+                    </div>
+
+                    <p id="weeklyCount">0 completed out of 0 tasks</p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- MY TASKS -->
+        <section id="tasks" class="page hidden">
+
+            <h2>My Tasks</h2>
+
+            <form id="taskForm" class="task-form">
+
+                <label>Task Name</label>
+                <input type="text" id="taskName"
+                       placeholder="Enter task name" required>
+
+                <label>Category</label>
+                <select id="category">
+                    <option>Project Study</option>
+                    <option>Personal</option>
+                    <option>College Work</option>
+                </select>
+
+                <label>Priority</label>
+                <select id="priority">
+                    <option>Normal</option>
+                    <option>Urgent</option>
+                </select>
+
+                <label>Date</label>
+                <input type="date" id="taskDate" required>
+
+                <label>Time</label>
+                <input type="time" id="taskTime" required>
+
+                <label>Description</label>
+                <textarea id="notes"
+                          placeholder="Enter task description"></textarea>
+
+                <button type="submit" id="saveButton">
+                    Add Task
+                </button>
+
+                <button type="button" id="cancelEdit"
+                        class="hidden" onclick="resetForm()">
+                    Cancel Edit
+                </button>
+
+            </form>
+
+            <h2>My Task List</h2>
+            <div id="taskList"></div>
+
+        </section>
+
+        <!-- DAILY SCHEDULE -->
+        <section id="schedule" class="page hidden">
+
+            <h2>Daily Schedule</h2>
+
+            <label>Select Date</label>
+            <input type="date" id="scheduleDate">
+
+            <div id="scheduleList"></div>
+
+        </section>
+
+        <!-- LEARNING HUB -->
+        <section id="learning" class="page hidden">
+
+            <h2>Programming Learning Hub</h2>
+
+            <div class="learning-section">
+                <h3>Learn with W3Schools</h3>
+
+                <div class="learning-grid">
+                    <a href="https://www.w3schools.com/html/" target="_blank">HTML</a>
+                    <a href="https://www.w3schools.com/css/" target="_blank">CSS</a>
+                    <a href="https://www.w3schools.com/js/" target="_blank">JavaScript</a>
+                    <a href="https://www.w3schools.com/java/" target="_blank">Java</a>
+                    <a href="https://www.w3schools.com/python/" target="_blank">Python</a>
+                    <a href="https://www.w3schools.com/c/" target="_blank">C Programming</a>
+                    <a href="https://www.w3schools.com/cpp/" target="_blank">C++</a>
+                </div>
+            </div>
+
+            <div class="learning-section">
+                <h3>Learn with freeCodeCamp</h3>
+
+                <div class="learning-grid">
+                    <a href="https://www.youtube.com/@freecodecamp" target="_blank">HTML Videos</a>
+                    <a href="https://www.youtube.com/@freecodecamp" target="_blank">CSS Videos</a>
+                    <a href="https://www.youtube.com/@freecodecamp" target="_blank">JavaScript Videos</a>
+                    <a href="https://www.youtube.com/@freecodecamp" target="_blank">Java Videos</a>
+                    <a href="https://www.youtube.com/@freecodecamp" target="_blank">Python Videos</a>
+                    <a href="https://www.youtube.com/@freecodecamp" target="_blank">C Videos</a>
+                    <a href="https://www.youtube.com/@freecodecamp" target="_blank">C++ Videos</a>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
